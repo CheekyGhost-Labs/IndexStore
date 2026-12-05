@@ -1,29 +1,28 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
-    name: "IndexStore",
-    platforms: [.macOS(.v13)],
+    name: "IndexStoreKit",
+    platforms: [.macOS(.v14)],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
-            name: "IndexStore",
-            targets: ["IndexStore"]
+            name: "IndexStoreKit",
+            targets: ["IndexStoreKit"]
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/indexstore-db.git", revision: "swift-6.2.4-RELEASE"),
-        .package(url: "https://github.com/apple/swift-tools-support-core.git", exact: Version("0.7.1")),
+        // indexstore-db has no semantic version tags, so it is pinned by release tag.
+        .package(url: "https://github.com/swiftlang/indexstore-db.git", revision: "swift-6.4.3-RELEASE"),
     ],
     targets: [
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
-            name: "IndexStore",
+            name: "IndexStoreKit",
             dependencies: [
-                .product(name: "SwiftToolsSupport-auto", package: "swift-tools-support-core"),
                 .product(name: "IndexStoreDB", package: "indexstore-db"),
             ],
             resources: [
@@ -34,9 +33,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "IndexStoreTests",
+            name: "IndexStoreKitTests",
             dependencies: [
-                "IndexStore",
+                "IndexStoreKit",
+                .product(name: "IndexStoreDB", package: "indexstore-db"),
             ],
             resources: [
                 .copy("Configurations"),
