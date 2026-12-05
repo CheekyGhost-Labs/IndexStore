@@ -22,21 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Swift 5.10
-          - swift: "5.10"
-            xcode: "15.4"
-            runs_on: "macos-14"
-
-          # Swift 6.0
-          - swift: "6.0"
-            xcode: "16.2"
-            runs_on: "macos-15"
-
-          # Swift 6.1
-          - swift: "6.1"
-            xcode: "16.4"
-            runs_on: "macos-15"
-
           # Latest stable on GitHub-hosted runners
           - swift: "6.2.3"
             xcode: "26.3"

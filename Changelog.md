@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.0.0] - Unreleased
+
+### Changed
+
+- **Breaking:** Renamed the module, product and target from `IndexStore` to `IndexStoreKit` to avoid clashing with the `IndexStore` library added in indexstore-db `swift-6.4.0-RELEASE`. The `IndexStore` class keeps its name; update imports to `import IndexStoreKit` and products to `.product(name: "IndexStoreKit", package: "IndexStore")`
+- **Breaking:** `IndexStoreDB` is now imported `internal`, so its types are no longer part of the public API. The following are now internal:
+  - `IndexStore.sourceSymbolFromOccurrence(_:recursiveSearchConfig:)`, `resolveParentForOccurrence(_:recursiveSearchConfig:)` and `resolveInheritanceForOccurrence(_:recursiveSearchConfig:)`
+  - `SourceKind.init(symbolKind:)` and `SourceKind.indexSymbolKind`
+  - `SourceLocation.init(symbol:)`
+  - `Workspace.index`, `Workspace.delegate` and the `Workspace` initializers
+- **Breaking:** Requires Swift 6.2+ tools and macOS 14
+- Updated indexstore-db to `swift-6.4.3-RELEASE`
+- Removed the `swift-tools-support-core` dependency
+- Removed the retroactive `Hashable` conformances on `SymbolOccurrence`, `SymbolLocation` and `SymbolRelation`
+
+### Fixed
+
+- Default index store path now resolves the swift-build build system location (`.build/out`) used by `swift build` in Swift 6.4+, falling back to `.build/debug/index/store`
+- Unit test detection now recognises `swift test` runs on Swift 6.4+, which no longer set `XCTestConfigurationFilePath`
+- Xcode index store resolution now falls back to a sibling DerivedData folder sharing the same workspace hash when the folder derived from the build products has no index units (Xcode can split builds and the index across `<directory>-<hash>` and `<package>-<hash>` when a package's name differs from its directory name)
+
 ## [3.4.0] - 24-07-2026
 
 ### Added
