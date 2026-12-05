@@ -76,7 +76,7 @@ Once you have a configured `IndexStore` instance, you can begin querying for sym
 1. Import `IndexStore`:
 
 ```swift
-import IndexStore
+import IndexStoreKit
 ```
 
 2. Use the `IndexStore` instance to query for symbols, occurrences, or other information:
@@ -252,12 +252,12 @@ let package = Package(
     // name, platforms, products, etc.
     dependencies: [
         // other dependencies
-        .package(url: "https://github.com/CheekyGhost-Labs/IndexStore.git", branch: "release/3.4"),
+        .package(url: "https://github.com/CheekyGhost-Labs/IndexStore.git", branch: "release/4.0"),
     ],
     targets: [
         .executableTarget(name: "<command-line-tool>", dependencies: [
             // other dependencies
-            .product(name: "IndexStore", package: "IndexStore")
+            .product(name: "IndexStoreKit", package: "IndexStore")
         ]),
         // other targets
     ]
